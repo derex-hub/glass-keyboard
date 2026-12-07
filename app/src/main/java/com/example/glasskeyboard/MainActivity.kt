@@ -58,37 +58,31 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnClearPhoto).setOnClickListener {
             PrefsManager.clearBgImage(this)
             updateBgStatus()
-            Toast.makeText(this, "Фон сброшен", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Фон убран", Toast.LENGTH_SHORT).show()
         }
 
-        when (PrefsManager.getTheme(this)) {
-            PrefsManager.THEME_NORMAL -> findViewById<RadioButton>(R.id.rbThemeNormal).isChecked = true
-            else -> findViewById<RadioButton>(R.id.rbThemeGlass).isChecked = true
+        if (intent?.getBooleanExtra("open_photo_picker", false) == true) {
+            pickImageLauncher.launch("image/*")
         }
+
+        syncRadios()
 
         rgTheme.setOnCheckedChangeListener { _, checkedId ->
-            val theme = if (checkedId == R.id.rbThemeNormal) {
-                PrefsManager.THEME_NORMAL
-            } else {
-                PrefsManager.THEME_GLASS
+            val style = when (checkedId) {
+                R.id.rbThemeNormal -> PrefsManager.STYLE_EXPRESSIVE
+                R.id.rbThemeFrosted -> PrefsManager.STYLE_FROSTED
+                else -> PrefsManager.STYLE_LIQUID_GLASS
             }
-            PrefsManager.setTheme(this, theme)
-        }
-
-        when (PrefsManager.getFont(this)) {
-            PrefsManager.FONT_BOLD -> findViewById<RadioButton>(R.id.rbFontBold).isChecked = true
-            PrefsManager.FONT_SERIF -> findViewById<RadioButton>(R.id.rbFontSerif).isChecked = true
-            PrefsManager.FONT_MONO -> findViewById<RadioButton>(R.id.rbFontMono).isChecked = true
-            PrefsManager.FONT_ITALIC -> findViewById<RadioButton>(R.id.rbFontItalic).isChecked = true
-            else -> findViewById<RadioButton>(R.id.rbFontDefault).isChecked = true
+            PrefsManager.setStyle(this, style)
         }
 
         rgFont.setOnCheckedChangeListener { _, checkedId ->
             val font = when (checkedId) {
+                R.id.rbFontMedium -> PrefsManager.FONT_MEDIUM
                 R.id.rbFontBold -> PrefsManager.FONT_BOLD
-                R.id.rbFontSerif -> PrefsManager.FONT_SERIF
                 R.id.rbFontMono -> PrefsManager.FONT_MONO
-                R.id.rbFontItalic -> PrefsManager.FONT_ITALIC
+                R.id.rbFontCasual -> PrefsManager.FONT_CASUAL
+                R.id.rbFontSerif -> PrefsManager.FONT_SERIF
                 else -> PrefsManager.FONT_DEFAULT
             }
             PrefsManager.setFont(this, font)
@@ -111,6 +105,24 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateKeyboardStatus()
+        syncRadios()
+        updateBgStatus()
+    }
+
+    private fun syncRadios() {
+        when (PrefsManager.getStyle(this)) {
+            PrefsManager.STYLE_EXPRESSIVE -> findViewById<RadioButton>(R.id.rbThemeNormal).isChecked = true
+            PrefsManager.STYLE_FROSTED -> findViewById<RadioButton>(R.id.rbThemeFrosted).isChecked = true
+            else -> findViewById<RadioButton>(R.id.rbThemeGlass).isChecked = true
+        }
+        when (PrefsManager.getFont(this)) {
+            PrefsManager.FONT_MEDIUM -> findViewById<RadioButton>(R.id.rbFontMedium).isChecked = true
+            PrefsManager.FONT_BOLD -> findViewById<RadioButton>(R.id.rbFontBold).isChecked = true
+            PrefsManager.FONT_MONO -> findViewById<RadioButton>(R.id.rbFontMono).isChecked = true
+            PrefsManager.FONT_CASUAL -> findViewById<RadioButton>(R.id.rbFontCasual).isChecked = true
+            PrefsManager.FONT_SERIF -> findViewById<RadioButton>(R.id.rbFontSerif).isChecked = true
+            else -> findViewById<RadioButton>(R.id.rbFontDefault).isChecked = true
+        }
     }
 
     private fun updateKeyboardStatus() {
@@ -147,7 +159,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             updateBgStatus()
-            Toast.makeText(this, "Фото установлено на фон клавиатуры", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Фото установлено на фон!", Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             Toast.makeText(this, "Не удалось загрузить фото", Toast.LENGTH_SHORT).show()
         }

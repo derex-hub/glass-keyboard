@@ -25,7 +25,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Настройка клавиатуры, темы, шрифтов и фона"
+            android:text="Стиль, анимации, шрифты и фото на фон"
             android:textColor="#DCE8FF"
             android:textSize="13sp" />
     </LinearLayout>
@@ -109,7 +109,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Тема оформления"
+                        android:text="Стиль клавиатуры"
                         android:textColor="#1C1E21"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -124,15 +124,19 @@
                             android:id="@+id/rbThemeNormal"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Обычная (как Google Клавиатура)"
-                            android:textSize="14sp" />
+                            android:text="Expressive (Обычная Google Клавиатура)" />
+
+                        <RadioButton
+                            android:id="@+id/rbThemeFrosted"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Матовый (Полупрозрачная)" />
 
                         <RadioButton
                             android:id="@+id/rbThemeGlass"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Стеклянная (как на iPhone — матовое стекло)"
-                            android:textSize="14sp" />
+                            android:text="Liquid Glass (Стекло как на iPhone)" />
                     </RadioGroup>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -169,31 +173,37 @@
                             android:id="@+id/rbFontDefault"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Обычный (Sans-Serif)" />
+                            android:text="Системный" />
+
+                        <RadioButton
+                            android:id="@+id/rbFontMedium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Мягкий (Nunito)" />
 
                         <RadioButton
                             android:id="@+id/rbFontBold"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Жирный (Bold)" />
+                            android:text="Жирный (Unbounded)" />
+
+                        <RadioButton
+                            android:id="@+id/rbFontMono"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Моно (Mono)" />
+
+                        <RadioButton
+                            android:id="@+id/rbFontCasual"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Рукописный (Caveat)" />
 
                         <RadioButton
                             android:id="@+id/rbFontSerif"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="Классический (Serif)" />
-
-                        <RadioButton
-                            android:id="@+id/rbFontMono"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Моноширинный (Monospace)" />
-
-                        <RadioButton
-                            android:id="@+id/rbFontItalic"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Курсив (Italic)" />
                     </RadioGroup>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -249,7 +259,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="Сбросить"
+                            android:text="Убрать"
                             app:cornerRadius="12dp" />
                     </LinearLayout>
 
@@ -257,7 +267,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Затемнение / матовость фона"
+                        android:text="Затемнение фона"
                         android:textColor="#5F6368"
                         android:textSize="13sp" />
 
