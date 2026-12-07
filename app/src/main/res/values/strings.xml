@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Glass Keyboard</string>
+    <string name="keyboard_name">Glass Keyboard (RU/EN)</string>
+    <string name="subtype_ru">Русская</string>
+    <string name="subtype_en">English</string>
+</resources>
